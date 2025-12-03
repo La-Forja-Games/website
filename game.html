@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Juego - LA FORJA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .game-detail {
+            padding: var(--space-xxl) 0;
+        }
+        
+        .game-header {
+            text-align: center;
+            margin-bottom: var(--space-xxl);
+        }
+        
+        .game-image-large {
+            width: 100%;
+            max-width: 700px;
+            height: 400px;
+            border-radius: 20px;
+            border: 3px solid var(--color-lava);
+            box-shadow: 0 20px 50px rgba(255, 136, 0, 0.4);
+            margin: var(--space-xl) auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            background: linear-gradient(135deg, var(--color-lava), var(--color-llama));
+            transition: transform 0.3s ease;
+        }
+        
+        .game-image-large:hover {
+            transform: scale(1.05);
+        }
+        
+        .game-meta {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-xl);
+            margin: var(--space-xl) 0;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .meta-value {
+            color: var(--color-lava);
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: var(--space-xs);
+        }
+        
+        .game-description-full {
+            background: var(--color-yunque);
+            padding: var(--space-xxl);
+            border-radius: 20px;
+            border: 2px solid var(--color-lava);
+            margin: var(--space-xl) 0;
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+        
+        .download-section {
+            text-align: center;
+            margin: var(--space-xxl) 0;
+            padding: var(--space-xxl);
+            background: linear-gradient(135deg, var(--color-yunque), var(--color-fondo));
+            border-radius: 20px;
+            border: 2px solid var(--color-lava);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="window.location.href='index.html'">
+                <img src="logo.png" alt="LA FORJA" class="logo-img">
+                <span class="logo-text">LA FORJA</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="games.html" class="nav-link">Juegos</a>
+                <a href="about.html" class="nav-link">Nosotros</a>
+                <a href="contact.html" class="nav-link">Contacto</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="game-detail">
+        <div class="container">
+            <div class="game-header scroll-reveal">
+                <h1 class="section-title" id="gameTitle">Cargando...</h1>
+                <div class="game-image-large" id="gameImage">🎮</div>
+                <div class="game-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Visitas</div>
+                        <div class="meta-value" id="gameViews">0</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Descargas</div>
+                        <div class="meta-value" id="gameDownloads">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-description-full scroll-reveal" id="gameDescription">
+                Cargando descripción...
+            </div>
+            
+            <div class="download-section scroll-reveal" id="downloadSection">
+                <h2>¿Listo para jugar?</h2>
+                <p>Descarga ahora y comienza tu aventura</p>
+                <a href="#" class="btn btn-primary" id="downloadBtn">Descargar Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-text">LA FORJA</span>
+                    <p>Forjando experiencias únicas</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Inicio</a>
+                    <a href="games.html">Juegos</a>
+                    <a href="about.html">Nosotros</a>
+                    <a href="contact.html">Contacto</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LA FORJA. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Cargar datos del juego
+        const urlParams = new URLSearchParams(window.location.search);
+        const gameId = parseInt(urlParams.get('id')) || 1;
+        
+        const gamesData = [
+            {
+                id: 1,
+                title: 'Forge Quest',
+                description: 'Un emocionante juego de aventuras donde forjas tu propio destino. Explora mundos mágicos y crea poderosas armas en tu forja personal. Cada decisión importa en esta épica aventura llena de desafíos y misterios por descubrir.',
+                downloads: 1247,
+                views: 3891,
+                category: 'Aventura'
+            },
+            {
+                id: 2,
+                title: 'Spark Legends',
+                description: 'Desata el poder de las chispas eléctricas en este juego de acción rápida. Combate épico con mecánicas únicas de combate. Domina las artes eléctricas y conviértete en una leyenda.',
+                downloads: 892,
+                views: 2456,
+                category: 'Acción'
+            },
+            {
+                id: 3,
+                title: 'Lava Runner',
+                description: 'Corre, salta y esquiva los peligros de un volcán activo. El tiempo corre y el calor aumenta. ¿Podrás sobrevivir? Demuestra tus reflejos en este intenso juego de acción.',
+                downloads: 1534,
+                views: 4231,
+                category: 'Arcade'
+            }
+        ];
+        
+        const game = gamesData.find(g => g.id === gameId) || gamesData[0];
+        
+        document.getElementById('gameTitle').textContent = game.title;
+        document.getElementById('gameDescription').textContent = game.description;
+        document.getElementById('gameViews').textContent = formatNumber(game.views);
+        document.getElementById('gameDownloads').textContent = formatNumber(game.downloads);
+        
+        function formatNumber(num) {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toString();
+        }
+    </script>
+</body>
+</html>
+
